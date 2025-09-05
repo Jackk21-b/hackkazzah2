@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kazzah Hacking</title>
+<style>
+  body {
+    margin: 0;
+    font-family: monospace;
+    background: #000;
+    color: #00ff00;
+  }
+  #login, #terminal {
+    max-width: 600px;
+    margin: 80px auto;
+    padding: 20px;
+    border: 1px solid currentColor;
+    border-radius: 5px;
+  }
+  h1 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  input {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0;
+    background: #111;
+    border: 1px solid currentColor;
+    color: inherit;
+  }
+  button {
+    width: 100%;
+    padding: 8px;
+    background: currentColor;
+    border: none;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  button:hover {
+    opacity: 0.8;
+  }
+  #terminal { display: none; }
+  #output {
+    white-space: pre-wrap;
+    height: 300px;
+    overflow-y: auto;
+  }
+  #inputLine {
+    display: flex;
+    margin-top: 10px;
+  }
+  #cmd {
+    flex: 1;
+    padding: 8px;
+    background: #111;
+    border: 1px solid currentColor;
+    color: inherit;
+  }
+</style>
+</head>
+<body>
+  <!-- LOGIN -->
+  <div id="login">
+    <h1>🔐 Kazzah Hacking Login</h1>
+    <label>Username:</label>
+    <input type="text" id="username" placeholder="Masukkan username">
+    <label>Kode Akses:</label>
+    <input type="password" id="code" placeholder="Masukkan kode">
+    <button onclick="cekLogin()">Masuk</button>
+    <p id="info" style="color:red; text-align:center;"></p>
+  </div>
+
+  <!-- TERMINAL -->
+  <div id="terminal">
+    <h1>💻 Kazzah Hacking Terminal</h1>
+    <div id="output">[SYSTEM] Selamat datang di Kazzah Hacking Terminal.\nKetik perintah lalu tekan Enter.</div>
+    <div id="inputLine">
+      <input type="text" id="cmd" placeholder=">">
+    </div>
+  </div>
+
+<script>
+  // LOGIN
+  function cekLogin() {
+    const user = document.getElementById("username").value.trim();
+    const code = document.getElementById("code").value.trim();
+    const info = document.getElementById("info");
+    if (user === "kazzahofc" && code === "kingjack") {
+      document.getElementById("login").style.display = "none";
+      document.getElementById("terminal").style.display = "block";
+    } else {
+      info.textContent = "Username atau kode salah!";
+    }
+  }
+
+  const output = document.getElementById("output");
+  const cmdInput = document.getElementById("cmd");
+
+  // Fungsi palsu "proses hacking"
+  function prosesPuraPura() {
+    const pesan = [
+      "[SCAN] Menyambungkan ke server target...",
+      "[LOAD] Mengunduh paket keamanan...",
+      "[EXEC] Menjalankan exploit simulasi...",
+      "[INFO] Menguraikan hash...",
+      "[COMPLETE] Operasi palsu selesai."
+    ];
+    let i = 0;
+    function tulis() {
+      if (i < pesan.length) {
+        output.textContent += "\n" + pesan[i];
+        output.scrollTop = output.scrollHeight;
+        i++;
+        setTimeout(tulis, 600); // jeda antar baris
+      }
+    }
+    tulis();
+  }
+
+  cmdInput.addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+      const perintah = cmdInput.value.trim();
+      if (perintah) {
+        output.textContent += "\n> " + perintah;
+        prosesPuraPura();
+      }
+      cmdInput.value = "";
+      output.scrollTop = output.scrollHeight;
+    }
+  });
+
+  // Efek berkedip hijau <-> merah tiap detik
+  const elemenYangBerwarna = [document.body, document.getElementById("login"), document.getElementById("terminal")];
+  let hijau = true;
+  setInterval(() => {
+    const warna = hijau ? "#00ff00" : "#ff0000";
+    document.body.style.color = warna;
+    document.querySelectorAll("input, button, #login, #terminal").forEach(el => {
+      el.style.borderColor = warna;
+      if (el.tagName === "BUTTON") el.style.background = warna;
+    });
+    hijau = !hijau;
+  }, 1000);
+</script>
+</body>
+  </html>
